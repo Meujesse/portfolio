@@ -266,3 +266,16 @@
   const variantes = { net: ['raye-net'], degrade: ['raye-degrade'], ciel: ['degrade-doux', 'dd-ciel'], violet: ['degrade-doux', 'dd-violet'], soleil: ['degrade-doux', 'dd-soleil'] };
   em.classList.add(...(variantes[v] || ['degrade-doux', 'dd-peche']));
 })();
+
+/* Étiquette « Nouveau » : visible 30 jours après la date data-ajout de la carte, puis plus rien. */
+const ETIQUETTE_NOUVEAU_JOURS = 30;
+(() => {
+  const limite = Date.now() - ETIQUETTE_NOUVEAU_JOURS * 86400000;
+  document.querySelectorAll('[data-card][data-ajout]').forEach(c => {
+    const d = Date.parse(c.dataset.ajout + 'T00:00:00');
+    if (!isNaN(d) && d >= limite) {
+      const e = c.querySelector('.tag--neuf');
+      if (e) { e.hidden = false; c.classList.add('is-neuf'); }
+    }
+  });
+})();

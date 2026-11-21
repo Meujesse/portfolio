@@ -229,6 +229,9 @@ p { margin: 0 0 1em; }
 .tag { position: absolute; top: 12px; padding: .38em .8em; border-radius: var(--r-pill); font-size: .74rem; font-weight: 700; letter-spacing: .04em; z-index: 2; }
 .tag--fam { left: 12px; background: var(--fam); color: #fff; box-shadow: 0 4px 12px rgba(35,0,0,.25); }
 .card[data-fam="scorm"] .tag--fam { color: var(--ml-noir); }
+.tag--neuf { top: auto; bottom: 12px; left: 12px; background: var(--ml-jaune); color: var(--ml-noir); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 4px 14px rgba(35,0,0,.3); animation: neufEntre .5s var(--ease-spring) both; }
+@keyframes neufEntre { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tag--neuf { animation: none; } }
 .tag--time { right: 12px; background: rgba(255,255,255,.9); color: var(--ml-violet); }
 .stamp { position: absolute; right: 12px; bottom: 12px; z-index: 2; padding: .35em .75em; border: 2px solid var(--ml-jaune); color: var(--ml-jaune); border-radius: 8px; font-weight: 800; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-8deg) scale(0); opacity: 0; transition: transform .5s var(--ease-spring), opacity .3s; background: rgba(35,0,0,.55); }
 .card.is-played .stamp { transform: rotate(-8deg) scale(1); opacity: 1; }
