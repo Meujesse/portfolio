@@ -258,13 +258,13 @@
   window.__portfolio = { applyFilter, applyPublic, openCardModal, closeModal, markPlayed, played: () => played.slice() };
 })();
 
-/* Essai : texte rayé animé (inspiré de cafeine.studio) — ?lettres=degrade pour la version fondue */
+/* Titre du hero : blanc par défaut. ?lettres=peche remet le dégradé animé (et ciel / violet / soleil pour les autres essais). */
 (() => {
   const em = document.querySelector('.hero__text h1 em');
   if (!em) return;
   const v = new URLSearchParams(location.search).get('lettres');
-  const variantes = { net: ['raye-net'], degrade: ['raye-degrade'], ciel: ['degrade-doux', 'dd-ciel'], violet: ['degrade-doux', 'dd-violet'], soleil: ['degrade-doux', 'dd-soleil'] };
-  em.classList.add(...(variantes[v] || ['degrade-doux', 'dd-peche']));
+  const variantes = { peche: ['degrade-doux','dd-peche'], net: ['raye-net'], degrade: ['raye-degrade'], ciel: ['degrade-doux','dd-ciel'], violet: ['degrade-doux','dd-violet'], soleil: ['degrade-doux','dd-soleil'] };
+  if (variantes[v]) em.classList.add(...variantes[v]);
 })();
 
 /* Étiquette « Nouveau » : visible 30 jours après la date data-ajout de la carte, puis plus rien. */
